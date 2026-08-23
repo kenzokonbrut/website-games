@@ -1,163 +1,445 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tic Tac Toe Ultimate</title>
+<title>Tic Tac Toe Pro - KenzoVerse</title>
+
+<!-- Modern Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg:#0f172a;
-  --card:#1e293b;
-  --text:#fff;
+  --bg-body: #0b0f19;
+  --bg-card: #151d2a;
+  --bg-card-hover: #1e293b;
+  --border: rgba(255, 255, 255, 0.08);
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --color-x: #38bdf8;
+  --color-x-glow: rgba(56, 189, 248, 0.35);
+  --color-o: #f43f5e;
+  --color-o-glow: rgba(244, 63, 94, 0.35);
+  --color-win: #10b981;
+  --color-win-glow: rgba(16, 185, 129, 0.4);
+  
+  --radius: 16px;
+  --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
 }
+
 body.light {
-  --bg:#f1f5f9;
-  --card:#fff;
-  --text:#111;
+  --bg-body: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --border: rgba(0, 0, 0, 0.08);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
 }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
 body {
-  margin:0;
-  font-family:Arial;
-  background:var(--bg);
-  color:var(--text);
-  text-align:center;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
+/* Header Navbar */
 header {
-  display:flex;
-  justify-content:space-between;
-  padding:15px;
-  background:var(--card);
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
 }
-button {
-  padding:8px 12px;
-  border:none;
-  cursor:pointer;
-  border-radius:6px;
-  margin:5px;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
 }
-.container { padding:20px; }
+
+.nav-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icon {
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-icon:hover {
+  border-color: var(--color-x);
+  transform: translateY(-1px);
+}
+
+/* App Layout Container */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Mode Selection Screen */
+.mode-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 24px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.mode-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.mode-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-option {
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 16px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.btn-option:hover {
+  border-color: var(--color-x);
+  background: var(--color-x-glow);
+  transform: translateY(-2px);
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.score-box {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.score-box.x-box { border-bottom: 3px solid var(--color-x); }
+.score-box.draw-box { border-bottom: 3px solid var(--text-muted); }
+.score-box.o-box { border-bottom: 3px solid var(--color-o); }
+
+.score-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+.score-val { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+
+/* Turn Status Bar */
+.turn-indicator {
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Grid Board */
 .board {
-  display:grid;
-  grid-template-columns:repeat(3, 100px);
-  gap:10px;
-  justify-content:center;
-  margin-top:20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 20px;
 }
+
 .cell {
-  width:100px;
-  height:100px;
-  background:var(--card);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:40px;
-  cursor:pointer;
-  border-radius:15px;
-  transition:0.2s;
-  font-weight:bold;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow);
+  transition: all 0.15s ease;
 }
-.cell:hover { transform:scale(1.1); }
+
+.cell:hover:not(.taken) {
+  background: var(--bg-card-hover);
+  border-color: var(--color-x);
+  transform: scale(1.03);
+}
+
 .cell.X {
-  color:#38bdf8;
-  text-shadow:0 0 10px rgba(56,189,248,0.7);
+  color: var(--color-x);
+  text-shadow: 0 0 16px var(--color-x-glow);
 }
+
 .cell.O {
-  color:#f43f5e;
-  text-shadow:0 0 10px rgba(244,63,94,0.7);
+  color: var(--color-o);
+  text-shadow: 0 0 16px var(--color-o-glow);
 }
-.win { 
-  background:#22c55e !important; 
-  color:#000 !important;
-  text-shadow:none;
+
+.cell.win {
+  background: var(--color-win) !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 24px var(--color-win-glow);
+  animation: pulse 0.6s ease infinite alternate;
 }
-.cell:hover { transform:scale(1.1); }
-.win { background:#22c55e !important; color:#000; }
-.status { margin-top:15px; }
-.mode-select { margin-top:20px; }
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+/* Control Bar */
+.actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-action:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--color-x);
+}
+
+/* Game Over Overlay Banner */
+.result-banner {
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--color-win);
+  border-radius: 12px;
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-win);
+  display: none;
+}
 </style>
 </head>
-<body><header>
-  <h2>🎮 Tic Tac Toe</h2>
-  <div>
-    <button onclick="toggleTheme()">Theme</button>
-    <button onclick="goHome()">Home</button>
+<body>
+
+<header>
+  <div class="brand">🎯 Tic Tac Toe <span style="font-size:0.7rem; color:var(--color-x); border:1px solid var(--color-x); padding:2px 6px; border-radius:10px;">PRO</span></div>
+  <div class="nav-btns">
+    <button class="btn-icon" onclick="toggleTheme()">🌓 Tema</button>
+    <button class="btn-icon" onclick="goHome()">🏠 Home</button>
   </div>
-</header><div class="container" id="app"></div><audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-game-click-1114.mp3"></audio> <audio id="winSound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
+</header>
+
+<div class="container" id="app"></div>
 
 <script>
+// Sound Effects Generator (Web Audio API - Direct & Reliable)
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSound(type) {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  if (type === 'click') {
+    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.05);
+  } else if (type === 'win') {
+    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3); // A5
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } else if (type === 'draw') {
+    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(150, audioCtx.currentTime + 0.2);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.2);
+  }
+}
+
+// Game State
 let board = Array(9).fill("");
 let gameOver = false;
-let mode = null; // ai / friend
+let mode = null; // 'ai' | 'friend'
 let current = "X";
+let scores = { X: 0, O: 0, ties: 0 };
 
 function toggleTheme() {
   document.body.classList.toggle('light');
 }
 
 function goHome() {
-  window.location.href = "/";
+  window.location.href = "../index.html";
 }
 
 function showMenu() {
+  const app = document.getElementById('app');
   app.innerHTML = `
-    <h3>Pilih Mode</h3>
-    <div class="mode-select">
-      <button onclick="startGame('ai')">🤖 Lawan AI</button>
-      <button onclick="startGame('friend')">👥 2 Player (1 HP)</button>
+    <div class="mode-card">
+      <h3>Pilih Mode Permainan</h3>
+      <p>Tantang AI cerdas atau main bersama teman</p>
+      <div class="mode-options">
+        <button class="btn-option" onclick="startGame('ai')">🤖 Lawan AI Smart</button>
+        <button class="btn-option" onclick="startGame('friend')">👥 2 Player (Lokal)</button>
+      </div>
     </div>
   `;
 }
 
 function startGame(selectedMode) {
   mode = selectedMode;
+  scores = { X: 0, O: 0, ties: 0 };
   resetGame();
 }
 
-function render(winCombo=[]) {
+function render(winCombo = []) {
+  const app = document.getElementById('app');
   app.innerHTML = `
+    <div class="scoreboard">
+      <div class="score-box x-box">
+        <div class="score-label">PLAYER (X)</div>
+        <div class="score-val">${scores.X}</div>
+      </div>
+      <div class="score-box draw-box">
+        <div class="score-label">SERI</div>
+        <div class="score-val">${scores.ties}</div>
+      </div>
+      <div class="score-box o-box">
+        <div class="score-label">${mode === 'ai' ? 'AI (O)' : 'PLAYER (O)'}</div>
+        <div class="score-val">${scores.O}</div>
+      </div>
+    </div>
+
+    <div class="turn-indicator" id="turnStatus">
+      Giliran: <span style="color: var(--color-${current.toLowerCase()});">${current}</span>
+    </div>
+
     <div class="board" id="board"></div>
-    <div class="status" id="status"></div>
-    <button onclick="showMenu()">Ganti Mode</button>
+
+    <div class="result-banner" id="resultBanner"></div>
+
+    <div class="actions">
+      <button class="btn-action" onclick="resetGame()">🔄 Reset Board</button>
+      <button class="btn-action" onclick="showMenu()">⚙️ Mode</button>
+    </div>
   `;
 
-  const el = document.getElementById("board");
-
-  board.forEach((cell,i)=>{
-    const div = document.createElement("div");
-    div.className = "cell";
-    if (winCombo.includes(i)) div.classList.add("win");
-    div.innerText = cell;
-    if (cell === 'X') div.classList.add('X');
-    if (cell === 'O') div.classList.add('O');
-    div.onclick = ()=>move(i);
-    el.appendChild(div);
+  const boardEl = document.getElementById("board");
+  board.forEach((val, i) => {
+    const cell = document.createElement("div");
+    cell.className = `cell ${val} ${val ? 'taken' : ''}`;
+    if (winCombo.includes(i)) cell.classList.add("win");
+    cell.innerText = val;
+    cell.onclick = () => userMove(i);
+    boardEl.appendChild(cell);
   });
-
-  updateStatus();
 }
 
-function move(i) {
+function userMove(i) {
   if (board[i] || gameOver) return;
 
-  playClick();
+  playSound('click');
   board[i] = current;
 
   if (checkEnd()) return;
 
-  if (mode === 'ai' && current === 'X') {
+  if (mode === 'ai') {
     current = 'O';
-    setTimeout(aiMove, 400);
+    render();
+    setTimeout(aiMove, 300);
   } else {
     current = current === 'X' ? 'O' : 'X';
+    render();
   }
-
-  render();
 }
 
+// Smart AI Minimax implementation
 function aiMove() {
-  let empty = board.map((v,i)=>v==""?i:null).filter(v=>v!==null);
-  let move = empty[Math.floor(Math.random()*empty.length)];
-  board[move] = 'O';
-  playClick();
+  if (gameOver) return;
+
+  let bestMove = minimax(board, 'O').index;
+  board[bestMove] = 'O';
+  playSound('click');
 
   if (checkEnd()) return;
 
@@ -165,46 +447,102 @@ function aiMove() {
   render();
 }
 
+function minimax(newBoard, player) {
+  const availSpots = newBoard.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+
+  if (checkWinState(newBoard, 'X')) return { score: -10 };
+  if (checkWinState(newBoard, 'O')) return { score: 10 };
+  if (availSpots.length === 0) return { score: 0 };
+
+  const moves = [];
+  for (let i = 0; i < availSpots.length; i++) {
+    const move = {};
+    move.index = availSpots[i];
+    newBoard[availSpots[i]] = player;
+
+    if (player === 'O') {
+      const result = minimax(newBoard, 'X');
+      move.score = result.score;
+    } else {
+      const result = minimax(newBoard, 'O');
+      move.score = result.score;
+    }
+
+    newBoard[availSpots[i]] = "";
+    moves.push(move);
+  }
+
+  let bestMove;
+  if (player === 'O') {
+    let bestScore = -10000;
+    for (let i = 0; i < moves.length; i++) {
+      if (moves[i].score > bestScore) {
+        bestScore = moves[i].score;
+        bestMove = i;
+      }
+    }
+  } else {
+    let bestScore = 10000;
+    for (let i = 0; i < moves.length; i++) {
+      if (moves[i].score < bestScore) {
+        bestScore = moves[i].score;
+        bestMove = i;
+      }
+    }
+  }
+  return moves[bestMove];
+}
+
+function checkWinState(b, p) {
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+  return wins.some(combo => combo.every(i => b[i] === p));
+}
+
 function checkEnd() {
-  let win = checkWin();
+  const win = getWinInfo();
   if (win) {
-    document.getElementById("status").innerText = win.player + " menang!";
-    playWin();
     gameOver = true;
+    scores[win.player]++;
+    playSound('win');
     render(win.combo);
-    setTimeout(resetGame, 1500);
+    showBanner(`🎉 Pemain ${win.player} Menang!`);
     return true;
   }
 
-  if (board.every(x=>x)) {
-    document.getElementById("status").innerText = "Seri";
+  if (board.every(x => x !== "")) {
     gameOver = true;
-    setTimeout(resetGame, 1500);
+    scores.ties++;
+    playSound('draw');
+    render();
+    showBanner(`🤝 Hasil Seri!`);
     return true;
   }
 
   return false;
 }
 
-function checkWin() {
+function getWinInfo() {
   const combos = [
     [0,1,2],[3,4,5],[6,7,8],
     [0,3,6],[1,4,7],[2,5,8],
     [0,4,8],[2,4,6]
   ];
-  for (let c of combos) {
-    if (c.every(i=>board[i]==='X')) return {player:'X', combo:c};
-    if (c.every(i=>board[i]==='O')) return {player:'O', combo:c};
+  for (let combo of combos) {
+    if (combo.every(i => board[i] === 'X')) return { player: 'X', combo };
+    if (combo.every(i => board[i] === 'O')) return { player: 'O', combo };
   }
   return null;
 }
 
-function updateStatus() {
-  const status = document.getElementById("status");
-  if (mode === 'ai') {
-    status.innerText = current === 'X' ? "Giliran Kamu (X)" : "Giliran AI (O)";
-  } else {
-    status.innerText = "Giliran: " + current;
+function showBanner(msg) {
+  const banner = document.getElementById('resultBanner');
+  if (banner) {
+    banner.innerText = msg;
+    banner.style.display = 'block';
   }
 }
 
@@ -215,9 +553,9 @@ function resetGame() {
   render();
 }
 
-function playClick(){ document.getElementById("clickSound").play(); }
-function playWin(){ document.getElementById("winSound").play(); }
-
+// Start
 showMenu();
-</script></body>
+</script>
+
+</body>
 </html>
