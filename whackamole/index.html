@@ -1,143 +1,604 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Whack A Mole Pro</title>
+<title>Whack A Mole Pro - KenzoVerse</title>
+
+<!-- Modern Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root { --bg:#0f172a; --card:#1e293b; --text:#fff; --accent:#38bdf8; }
-body.light { --bg:#f1f5f9; --card:#fff; --text:#111; }
-body { margin:0; font-family:Arial; text-align:center; background:var(--bg); color:var(--text);} 
-header { display:flex; justify-content:space-between; padding:15px; background:var(--card);} 
-.container { padding:20px; }
+:root {
+  --bg-body: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card-hover: #334155;
+  --border: rgba(255, 255, 255, 0.08);
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  
+  --color-accent: #38bdf8;
+  --color-success: #22c55e;
+  --color-danger: #f43f5e;
+  
+  --hole-bg: #0b0f19;
+  --hole-rim: #1e293b;
+  
+  --radius: 16px;
+  --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+}
+
+body.light {
+  --bg-body: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-hover: #e2e8f0;
+  --border: rgba(0, 0, 0, 0.08);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --hole-bg: #cbd5e1;
+  --hole-rim: #94a3b8;
+  --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header Navbar */
+header {
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.nav-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icon {
+  background: var(--bg-body);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 8px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-icon:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+/* Main Container */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Topbar / Scoreboard */
+.topbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.badge-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.badge-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* Game Arena & Grid */
+.game-wrapper {
+  position: relative;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
 .grid {
-  display:grid; grid-template-columns:repeat(3, 90px); gap:10px; justify-content:center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  aspect-ratio: 1;
 }
+
 .hole {
-  width:90px; height:90px; background:#000; border-radius:14px; display:flex;
-  align-items:center; justify-content:center; font-size:34px; cursor:pointer;
-  transition:transform .08s ease, box-shadow .1s ease;
+  position: relative;
+  background: var(--hole-bg);
+  border: 4px solid var(--hole-rim);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.hole:active { transform:scale(.92); box-shadow:0 0 12px rgba(56,189,248,.5) inset; }
-.mole { filter: drop-shadow(0 0 8px rgba(34,197,94,.7)); }
-.bomb { filter: drop-shadow(0 0 8px rgba(244,63,94,.7)); }
-.topbar { margin-bottom:10px; }
-.badge { display:inline-block; padding:4px 8px; border-radius:8px; background:var(--card); margin:0 4px; }
-button { padding:8px 12px; margin:6px; border:none; border-radius:8px; cursor:pointer; }
+
+/* Entity (Mole / Bomb) */
+.entity {
+  position: absolute;
+  bottom: -100%;
+  font-size: 3rem;
+  line-height: 1;
+  transition: bottom 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+.hole.up .entity {
+  bottom: 12%;
+}
+
+.hole.hit .entity {
+  transform: scale(0.8) rotate(-15deg);
+  opacity: 0.6;
+}
+
+/* Floating FX */
+.float-score {
+  position: absolute;
+  font-weight: 800;
+  font-size: 1.2rem;
+  pointer-events: none;
+  animation: floatUp 0.6s ease-out forwards;
+  z-index: 5;
+}
+
+.float-score.plus { color: var(--color-success); }
+.float-score.minus { color: var(--color-danger); }
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+
+/* Overlay UI */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  z-index: 10;
+}
+
+.overlay h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+.overlay p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.4; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+}
+
+/* Control Buttons */
+.controls {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-action {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.btn-action:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--color-accent);
+}
 </style>
 </head>
-<body><header>
-  <h2>🎯 Whack A Mole Pro</h2>
-  <div>
-    <button onclick="toggleTheme()">Theme</button>
-    <button onclick="goHome()">Home</button>
+<body>
+
+<header>
+  <div class="brand">🎯 Whack A Mole <span style="font-size:0.7rem; color:var(--color-accent); border:1px solid var(--color-accent); padding:2px 6px; border-radius:10px;">PRO</span></div>
+  <div class="nav-btns">
+    <button class="btn-icon" onclick="toggleTheme()">🌓 Tema</button>
+    <button class="btn-icon" onclick="goHome()">🏠 Home</button>
   </div>
-</header><div class="container">
+</header>
+
+<div class="container">
+  
+  <!-- Scoreboard Bar -->
   <div class="topbar">
-    <span class="badge">Score: <b id="score">0</b></span>
-    <span class="badge">High: <b id="high">0</b></span>
-    <span class="badge">Time: <b id="time">30</b>s</span>
-    <span class="badge">Lv: <b id="level">1</b></span>
+    <div class="badge-card">
+      <div class="badge-label">Skor</div>
+      <div class="badge-value" id="score" style="color:var(--color-accent)">0</div>
+    </div>
+    <div class="badge-card">
+      <div class="badge-label">Tertinggi</div>
+      <div class="badge-value" id="high">0</div>
+    </div>
+    <div class="badge-card">
+      <div class="badge-label">Waktu</div>
+      <div class="badge-value" id="time" style="color:var(--color-danger)">30s</div>
+    </div>
+    <div class="badge-card">
+      <div class="badge-label">Level</div>
+      <div class="badge-value" id="level" style="color:var(--color-success)">1</div>
+    </div>
   </div>
-  <div class="grid" id="grid"></div>
-  <div>
-    <button onclick="startGame()">Start / Restart</button>
+
+  <!-- Game Canvas & Grid Container -->
+  <div class="game-wrapper">
+    <div class="grid" id="grid"></div>
+    
+    <!-- UI Overlay Screen -->
+    <div class="overlay" id="overlay">
+      <h3 id="overlayTitle">Whack A Mole Pro</h3>
+      <p id="overlayDesc">Pukul Mole (🐹) untuk mendapatkan skor. Hindari Bom (💣) agar skor tidak berkurang!</p>
+      <button class="btn-primary" id="startBtn" onclick="startGame()">Mulai Main</button>
+    </div>
   </div>
-</div><audio id="hitSound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.wav"></audio> <audio id="bombSound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-retro-changing-tab-206.wav"></audio> <audio id="endSound" src="https://assets.mixkit.co/sfx/preview/mixkit-player-losing-or-failing-2042.mp3"></audio>
+
+  <!-- Control Actions -->
+  <div class="controls">
+    <button class="btn-action" onclick="togglePause()">⏸️ Pause</button>
+    <button class="btn-action" onclick="startGame()">🔄 Restart</button>
+  </div>
+
+</div>
 
 <script>
-let score=0, time=30, level=1;
-let gameTimer, spawnTimer;
-let currentIndex=-1, bombIndex=-1;
-let speed=700; // spawn interval
-let high = Number(localStorage.getItem('whackHigh')||0);
+// Web Audio API Synthesizer
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-function toggleTheme(){ document.body.classList.toggle('light'); }
-function goHome(){ window.location.href = "/"; }
+function playSound(type) {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
 
-function startGame(){
-  score=0; time=30; level=1; speed=700;
-  setText();
-  clearInterval(gameTimer); clearInterval(spawnTimer);
-  createGrid();
+  if (type === 'hit') {
+    osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.1);
+  } else if (type === 'bomb') {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(40, audioCtx.currentTime + 0.3);
+    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } else if (type === 'end') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.5);
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.5);
+  } else if (type === 'click') {
+    osc.frequency.setValueAtTime(500, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.05);
+  }
+}
+
+// Game State Variables
+let score = 0;
+let time = 30;
+let level = 1;
+let speed = 750;
+let lastHole = -1;
+let gameTimer = null;
+let spawnTimer = null;
+let isPlaying = false;
+let isPaused = false;
+let activeHoles = []; // Tracks mole hit status per spawn
+
+let high = Number(localStorage.getItem('whackPro_high') || 0);
+
+// Element Caching
+const scoreEl = document.getElementById('score');
+const timeEl = document.getElementById('time');
+const levelEl = document.getElementById('level');
+const highEl = document.getElementById('high');
+const gridEl = document.getElementById('grid');
+const overlayEl = document.getElementById('overlay');
+
+highEl.textContent = high;
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  localStorage.setItem('whack_theme', isLight ? 'light' : 'dark');
+}
+
+function goHome() {
+  window.location.href = "../index.html";
+}
+
+// Create 3x3 Grid Dynamic Holes
+function initGrid() {
+  gridEl.innerHTML = '';
+  activeHoles = [];
+  for (let i = 0; i < 9; i++) {
+    const hole = document.createElement('div');
+    hole.className = 'hole';
+    hole.dataset.id = i;
+    
+    const entity = document.createElement('div');
+    entity.className = 'entity';
+    
+    hole.appendChild(entity);
+    hole.addEventListener('pointerdown', () => hit(i));
+    gridEl.appendChild(hole);
+    
+    activeHoles.push({ hit: false, type: null });
+  }
+}
+
+function startGame() {
+  playSound('click');
+  score = 0;
+  time = 30;
+  level = 1;
+  speed = 750;
+  isPlaying = true;
+  isPaused = false;
+  
+  updateUI();
+  hideOverlay();
+  initGrid();
+  
+  clearInterval(gameTimer);
+  clearInterval(spawnTimer);
+  
   gameTimer = setInterval(tick, 1000);
   spawnTimer = setInterval(spawn, speed);
 }
 
-function setText(){
-  scoreEl.textContent=score;
-  timeEl.textContent=time;
-  levelEl.textContent=level;
-  highEl.textContent=high;
+function updateUI() {
+  scoreEl.textContent = score;
+  timeEl.textContent = `${time}s`;
+  levelEl.textContent = level;
+  highEl.textContent = high;
 }
 
-function tick(){
-  time--; timeEl.textContent=time;
-  if(time<=0){ endGame(); }
+function tick() {
+  time--;
+  timeEl.textContent = `${time}s`;
+  if (time <= 0) endGame();
 }
 
-function endGame(){
-  clearInterval(gameTimer); clearInterval(spawnTimer);
-  document.getElementById('endSound').play();
-  if(score>high){ high=score; localStorage.setItem('whackHigh', high); }
-  setText();
-  alert('Waktu habis! Score: '+score);
-}
-
-function createGrid(){
-  const grid = document.getElementById('grid');
-  grid.innerHTML='';
-  for(let i=0;i<9;i++){
-    const div=document.createElement('div');
-    div.className='hole';
-    div.onclick=()=>hit(i);
-    grid.appendChild(div);
-  }
-}
-
-function spawn(){
+function spawn() {
   const holes = document.querySelectorAll('.hole');
-  holes.forEach(h=>{ h.textContent=''; h.classList.remove('mole','bomb'); });
+  
+  // Clear previous state
+  holes.forEach((h, idx) => {
+    h.classList.remove('up', 'hit');
+    activeHoles[idx] = { hit: false, type: null };
+  });
 
-  currentIndex = Math.floor(Math.random()*9);
-  bombIndex = Math.random()<0.35 ? Math.floor(Math.random()*9) : -1;
-  if(bombIndex===currentIndex) bombIndex=-1;
+  // Pick random hole (different from last)
+  let currentHole;
+  do {
+    currentHole = Math.floor(Math.random() * 9);
+  } while (currentHole === lastHole);
+  lastHole = currentHole;
 
-  const mole = holes[currentIndex];
-  mole.textContent='🐹'; mole.classList.add('mole');
+  // Decide Mole or Bomb (30% chance for Bomb)
+  const isBomb = Math.random() < 0.3;
+  const entityType = isBomb ? 'bomb' : 'mole';
+  
+  const hole = holes[currentHole];
+  const entity = hole.querySelector('.entity');
+  
+  entity.textContent = isBomb ? '💣' : '🐹';
+  activeHoles[currentHole].type = entityType;
+  
+  hole.classList.add('up');
 
-  if(bombIndex!==-1){
-    const bomb = holes[bombIndex];
-    bomb.textContent='💣'; bomb.classList.add('bomb');
+  // Spawn additional bomb on Higher Levels (Lv >= 3)
+  if (level >= 3 && Math.random() < 0.4) {
+    let secondHole;
+    do {
+      secondHole = Math.floor(Math.random() * 9);
+    } while (secondHole === currentHole);
+    
+    const h2 = holes[secondHole];
+    const e2 = h2.querySelector('.entity');
+    e2.textContent = '💣';
+    activeHoles[secondHole].type = 'bomb';
+    h2.classList.add('up');
   }
 }
 
-function hit(i){
-  if(i===currentIndex){
-    score++;
-    document.getElementById('hitSound').play();
-    levelUp();
-  } else if(i===bombIndex){
-    score = Math.max(0, score-1);
-    document.getElementById('bombSound').play();
+function hit(index) {
+  if (!isPlaying || isPaused) return;
+  
+  const state = activeHoles[index];
+  const hole = document.querySelectorAll('.hole')[index];
+  
+  // Prevent hitting an empty hole or double hitting
+  if (!hole.classList.contains('up') || state.hit) return;
+  
+  state.hit = true;
+  hole.classList.add('hit');
+  
+  if (state.type === 'mole') {
+    score += 10;
+    playSound('hit');
+    showFloatScore(hole, '+10', 'plus');
+    checkLevelUp();
+  } else if (state.type === 'bomb') {
+    score = Math.max(0, score - 5);
+    playSound('bomb');
+    showFloatScore(hole, '-5', 'minus');
   }
-  setText();
+  
+  updateUI();
 }
 
-function levelUp(){
-  if(score>0 && score%5===0){
+function checkLevelUp() {
+  if (score > 0 && score % 40 === 0) {
     level++;
-    speed = Math.max(250, speed-60);
+    speed = Math.max(300, speed - 80);
     clearInterval(spawnTimer);
     spawnTimer = setInterval(spawn, speed);
   }
 }
 
-// cache elements
-const scoreEl = document.getElementById('score');
-const timeEl = document.getElementById('time');
-const levelEl = document.getElementById('level');
-const highEl = document.getElementById('high');
+function showFloatScore(hole, text, type) {
+  const float = document.createElement('div');
+  float.className = `float-score ${type}`;
+  float.textContent = text;
+  hole.appendChild(float);
+  
+  setTimeout(() => float.remove(), 600);
+}
 
-createGrid(); setText();
-</script></body>
+function togglePause() {
+  if (!isPlaying) return;
+  isPaused = !isPaused;
+  
+  if (isPaused) {
+    clearInterval(gameTimer);
+    clearInterval(spawnTimer);
+    showOverlay("Game Dipause", "Klik tombol di bawah untuk melanjutkan aksi!", "Lanjutkan");
+  } else {
+    hideOverlay();
+    gameTimer = setInterval(tick, 1000);
+    spawnTimer = setInterval(spawn, speed);
+  }
+}
+
+function endGame() {
+  clearInterval(gameTimer);
+  clearInterval(spawnTimer);
+  isPlaying = false;
+  playSound('end');
+
+  if (score > high) {
+    high = score;
+    localStorage.setItem('whackPro_high', high);
+  }
+  
+  updateUI();
+  showOverlay("Waktu Habis!", `Skor Akhir Kamu: ${score}`, "Main Lagi");
+}
+
+function showOverlay(title, desc, btnText) {
+  document.getElementById('overlayTitle').innerText = title;
+  document.getElementById('overlayDesc').innerText = desc;
+  const btn = document.getElementById('startBtn');
+  btn.innerText = btnText;
+  btn.onclick = isPaused ? togglePause : startGame;
+  overlayEl.style.display = 'flex';
+}
+
+function hideOverlay() {
+  overlayEl.style.display = 'none';
+}
+
+// Restore saved theme
+if (localStorage.getItem('whack_theme') === 'light') {
+  document.body.classList.add('light');
+}
+
+// Initialize Grid on Load
+initGrid();
+</script>
+
+</body>
 </html>
