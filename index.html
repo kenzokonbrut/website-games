@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kenzoverse Games Portal</title>
+<title>KenzoVerse Games Portal</title>
 
 <!-- Modern Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
   --bg-body: #0b0f19;
   --bg-surface: #151d2a;
   --bg-surface-hover: #1e293b;
+  --bg-input: #090d16;
   --border: rgba(255, 255, 255, 0.08);
   --border-hover: rgba(56, 189, 248, 0.3);
   
@@ -26,15 +27,24 @@
   --accent-glow: rgba(56, 189, 248, 0.15);
   --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
   
+  /* Tag Colors */
+  --tag-arcade: #10b981;
+  --tag-arcade-bg: rgba(16, 185, 129, 0.12);
+  --tag-classic: #f59e0b;
+  --tag-classic-bg: rgba(245, 158, 11, 0.12);
+  --tag-service: #38bdf8;
+  --tag-service-bg: rgba(56, 189, 248, 0.12);
+
   --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
   --shadow-hover: 0 20px 40px -12px rgba(56, 189, 248, 0.2);
-  --radius: 16px;
+  --radius: 18px;
 }
 
 body.light {
   --bg-body: #f8fafc;
   --bg-surface: #ffffff;
   --bg-surface-hover: #f1f5f9;
+  --bg-input: #f1f5f9;
   --border: rgba(0, 0, 0, 0.08);
   --border-hover: rgba(2, 132, 199, 0.3);
   
@@ -71,7 +81,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(11, 15, 25, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
@@ -82,7 +92,7 @@ header {
 }
 
 body.light header {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .brand {
@@ -93,19 +103,19 @@ body.light header {
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   background: var(--accent-gradient);
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  box-shadow: 0 4px 12px var(--accent-glow);
+  font-size: 22px;
+  box-shadow: 0 4px 14px var(--accent-glow);
 }
 
 .brand-text {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: var(--text-main);
   letter-spacing: -0.02em;
@@ -127,13 +137,13 @@ body.light header {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   color: var(--text-main);
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 99px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   box-shadow: var(--shadow);
 }
@@ -145,9 +155,9 @@ body.light header {
 
 /* Main Container */
 .container {
-  max-width: 1200px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 36px 24px;
   width: 100%;
   flex: 1;
 }
@@ -157,42 +167,84 @@ body.light header {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 24px;
-  padding: 40px;
-  margin-bottom: 40px;
+  padding: 36px 40px;
+  margin-bottom: 36px;
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
 .hero::before {
   content: '';
   position: absolute;
-  top: -50%;
+  top: -40%;
   right: -10%;
-  width: 300px;
-  height: 300px;
+  width: 320px;
+  height: 320px;
   background: var(--accent-gradient);
-  opacity: 0.15;
+  opacity: 0.12;
   filter: blur(80px);
   border-radius: 50%;
   pointer-events: none;
 }
 
+.hero-content {
+  max-width: 560px;
+}
+
 .hero h2 {
-  font-size: 2rem;
+  font-size: 1.85rem;
   font-weight: 800;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .hero p {
   color: var(--text-muted);
-  font-size: 1rem;
-  max-width: 540px;
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 
-/* Search & Filter Bar */
+/* Stats Counter Badge */
+.hero-stats {
+  display: flex;
+  gap: 16px;
+  background: var(--bg-input);
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.stat-item {
+  text-align: center;
+  padding: 0 8px;
+}
+
+.stat-item:not(:last-child) {
+  border-right: 1px solid var(--border);
+  padding-right: 16px;
+}
+
+.stat-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Filter & Search Bar */
 .filter-container {
   display: flex;
   justify-content: space-between;
@@ -205,17 +257,17 @@ body.light header {
 .search-box {
   position: relative;
   flex: 1;
-  min-width: 280px;
+  min-width: 260px;
 }
 
 .search-box input {
   width: 100%;
-  padding: 14px 20px 14px 44px;
+  padding: 13px 20px 13px 44px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   color: var(--text-main);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   outline: none;
 }
 
@@ -246,7 +298,7 @@ body.light header {
   color: var(--text-muted);
   padding: 10px 18px;
   border-radius: 10px;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -261,22 +313,28 @@ body.light header {
 /* Games Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
 }
 
 .card {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   cursor: pointer;
   position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   box-shadow: var(--shadow);
+  animation: fadeInUp 0.4s ease forwards;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .card:hover {
@@ -286,15 +344,15 @@ body.light header {
 }
 
 .card-icon-wrapper {
-  width: 56px;
-  height: 56px;
-  background: var(--bg-surface-hover);
+  width: 54px;
+  height: 54px;
+  background: var(--bg-input);
   border: 1px solid var(--border);
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 26px;
   margin-bottom: 16px;
 }
 
@@ -302,24 +360,26 @@ body.light header {
   position: absolute;
   top: 20px;
   right: 20px;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 800;
   padding: 4px 10px;
   border-radius: 99px;
-  background: var(--accent-glow);
-  color: var(--accent);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
+.card-tag.arcade { color: var(--tag-arcade); background: var(--tag-arcade-bg); }
+.card-tag.classic { color: var(--tag-classic); background: var(--tag-classic-bg); }
+.card-tag.service { color: var(--tag-service); background: var(--tag-service-bg); }
+
 .card h3 {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 6px;
 }
 
 .card p {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   line-height: 1.5;
   margin-bottom: 20px;
@@ -327,7 +387,7 @@ body.light header {
 
 .card-action {
   margin-top: auto;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--accent);
   display: flex;
@@ -349,15 +409,15 @@ footer {
   border-top: 1px solid var(--border);
   padding: 24px 32px;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--text-dim);
   background: var(--bg-surface);
 }
 
-@media (max-width: 640px) {
-  header { padding: 16px 20px; }
-  .hero { padding: 24px; }
-  .hero h2 { font-size: 1.5rem; }
+@media (max-width: 768px) {
+  header { padding: 14px 20px; }
+  .hero { padding: 24px; flex-direction: column; align-items: flex-start; }
+  .hero-stats { width: 100%; justify-content: space-around; }
   .grid { grid-template-columns: 1fr; }
 }
 </style>
@@ -383,21 +443,38 @@ footer {
   
   <!-- Hero Section -->
   <section class="hero">
-    <h2>Selamat Datang di KenzoVerse Arcade</h2>
-    <p>Jelajahi koleksi mini games interaktif dan berikan masukan langsung untuk pengembangan game berikutnya.</p>
+    <div class="hero-content">
+      <h2>Selamat Datang di KenzoVerse Arcade</h2>
+      <p>Koleksi game arcade interaktif, santai, dan responsif. Pilih game favoritmu atau kirimkan masukan langsung ke tim pengembang.</p>
+    </div>
+    
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">GAMES & TOOLS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">GRATIS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0</div>
+        <div class="stat-label">IKLAN</div>
+      </div>
+    </div>
   </section>
 
   <!-- Filter & Search Controls -->
   <div class="filter-container">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Cari game favoritmu..." onkeyup="filterGames()">
+      <input type="text" id="searchInput" placeholder="Cari game (tekan '/' untuk cari)..." onkeyup="filterGames()">
     </div>
     <div class="categories">
       <button class="category-btn active" onclick="setCategory('all', this)">Semua</button>
       <button class="category-btn" onclick="setCategory('arcade', this)">Arcade</button>
       <button class="category-btn" onclick="setCategory('classic', this)">Klasik</button>
-      <button class="category-btn" onclick="setCategory('community', this)">Komunitas</button>
+      <button class="category-btn" onclick="setCategory('community', this)">Layanan</button>
     </div>
   </div>
 
@@ -405,34 +482,34 @@ footer {
   <div class="grid" id="gameGrid">
     
     <div class="card" data-category="classic" data-title="Tic Tac Toe" onclick="goGame('tictactoe')">
-      <span class="card-tag">Klasik</span>
+      <span class="card-tag classic">Klasik</span>
       <div class="card-icon-wrapper">❌</div>
       <h3>Tic Tac Toe</h3>
-      <p>Adu strategi 3 baris klasik melawan teman secara lokal.</p>
+      <p>Adu strategi 3 baris klasik melawan teman secara lokal dengan papan interaktif.</p>
       <div class="card-action">Main Sekarang &rarr;</div>
     </div>
 
     <div class="card" data-category="arcade" data-title="Snake" onclick="goGame('snake')">
-      <span class="card-tag">Arcade</span>
+      <span class="card-tag arcade">Arcade</span>
       <div class="card-icon-wrapper">🐍</div>
-      <h3>Snake Game</h3>
-      <p>Kendalikan ular, makan makanan, dan capai skor tertinggi.</p>
+      <h3>Snake Game Pro</h3>
+      <p>Kendalikan ular neon, makan makanan, raih skor tinggi, dan hindari rintangan.</p>
       <div class="card-action">Main Sekarang &rarr;</div>
     </div>
 
     <div class="card" data-category="arcade" data-title="Whack A Mole" onclick="goGame('whackamole')">
-      <span class="card-tag">Arcade</span>
+      <span class="card-tag arcade">Arcade</span>
       <div class="card-icon-wrapper">🎯</div>
-      <h3>Whack A Mole</h3>
-      <p>Uji kecepatan refleksmu memukul tikus tanah yang muncul.</p>
+      <h3>Whack A Mole Pro</h3>
+      <p>Uji kecepatan refleksmu memukul tikus tanah dan hindari jebakan bom!</p>
       <div class="card-action">Main Sekarang &rarr;</div>
     </div>
 
     <div class="card" data-category="community" data-title="Feedback" onclick="goGame('feedback')">
-      <span class="card-tag">Layanan</span>
+      <span class="card-tag service">Layanan</span>
       <div class="card-icon-wrapper">💬</div>
-      <h3>Feedback & Saran</h3>
-      <p>Kirimkan masukan atau ide fitur baru untuk Kenzoverse Games.</p>
+      <h3>Feedback & Request</h3>
+      <p>Usulkan game baru, lapor bug, atau berikan masukan langsung via WhatsApp.</p>
       <div class="card-action">Buka Form &rarr;</div>
     </div>
 
@@ -449,6 +526,29 @@ footer {
 </footer>
 
 <script>
+// Web Audio API Synthesizer for UI Effects
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playAudioFX(type) {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  if (type === 'click') {
+    osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.05);
+  } else if (type === 'tab') {
+    osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.04);
+  }
+}
+
 let currentCategory = 'all';
 
 // Load Theme Preference on Page Load
@@ -461,6 +561,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function toggleTheme() {
+  playAudioFX('click');
   const isLight = document.body.classList.toggle('light');
   localStorage.setItem('kenzo_theme', isLight ? 'light' : 'dark');
   updateThemeUI(isLight);
@@ -472,10 +573,14 @@ function updateThemeUI(isLight) {
 }
 
 function goGame(game) {
-  window.location.href = game + "/index.html";
+  playAudioFX('click');
+  setTimeout(() => {
+    window.location.href = game + "/index.html";
+  }, 100);
 }
 
 function setCategory(category, btn) {
+  playAudioFX('tab');
   currentCategory = category;
   document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -496,6 +601,9 @@ function filterGames() {
 
     if (matchesSearch && matchesCategory) {
       card.style.display = 'flex';
+      card.style.animation = 'none';
+      card.offsetHeight; // trigger reflow
+      card.style.animation = 'fadeInUp 0.3s ease forwards';
       visibleCount++;
     } else {
       card.style.display = 'none';
@@ -505,6 +613,14 @@ function filterGames() {
   const noResults = document.getElementById('noResults');
   noResults.style.display = (visibleCount === 0) ? 'block' : 'none';
 }
+
+// Global Keyboard Shortcut: Press '/' to focus Search Input
+window.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
 </script>
 
 </body>
