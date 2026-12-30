@@ -69,7 +69,7 @@ function initContactForm() {
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
     const button = form.querySelector('button[type="submit"]');
-    const endpoint = 'https://formsubmit.co/ajax/admin@kenzoverse.loc.cc';
+    const endpoint = 'https://api.web3forms.com/submit';
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -85,7 +85,7 @@ function initContactForm() {
                 body: new FormData(form)
             });
             const result = await response.json();
-            if (!response.ok || String(result.success) !== 'true') throw new Error(result.message);
+            if (!response.ok || !result.success) throw new Error(result.message);
             form.reset();
             status.textContent = 'Message sent. I will reply by email.';
         } catch (error) {
