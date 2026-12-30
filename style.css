@@ -777,3 +777,7 @@ section { scroll-margin-top: 70px; }
   .orbit-icon:nth-of-type(4) { offset-distance: 43%; }
   .orbit-icon:nth-of-type(5) { offset-distance: 76%; }
 }
+
+.form-status.success {
+    color: #22c55e;
+}
