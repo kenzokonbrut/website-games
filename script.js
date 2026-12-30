@@ -87,7 +87,8 @@ function initContactForm() {
             const result = await response.json();
             if (!response.ok || !result.success) throw new Error(result.message);
             form.reset();
-            status.textContent = 'Message sent. I will reply by email.';
+status.classList.add('success');
+status.textContent = '✓ Message sent successfully.';
         } catch (error) {
             status.classList.add('error');
             status.textContent = 'Message not sent. Please email admin@kenzoverse.loc.cc directly.';
