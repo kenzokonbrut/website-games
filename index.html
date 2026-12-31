@@ -46,13 +46,63 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Nama situs di Google -->
+    <!-- KenzoVerse - Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "KenzoVerse",
-        "url": "https://kenzoverse.web.id/"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://kenzoverse.web.id/#kenzo",
+            "name": "Kenzo",
+            "alternateName": ["KenzoVerse", "Kenzo Verse", "Kenzo Developer"],
+            "url": "https://kenzoverse.web.id/",
+            "jobTitle": "Bot & Web Developer",
+            "description": "Kenzo is a developer and technology enthusiast focused on WhatsApp bot development, Telegram bots, automation, JavaScript, Node.js, and web development.",
+            "knowsAbout": [
+              "Bot Development",
+              "WhatsApp Bot Development",
+              "Telegram Bot Development",
+              "Web Development",
+              "JavaScript",
+              "Node.js",
+              "Automation"
+            ],
+            "sameAs": [
+              "https://t.me/KenzoVerse",
+              "https://www.tiktok.com/@kenzokonbrut",
+              "https://www.youtube.com/@kenzokonbrutt",
+              "https://www.instagram.com/kenzokonbrut"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://kenzoverse.web.id/#organization",
+            "name": "KenzoVerse",
+            "alternateName": ["Kenzo Verse"],
+            "url": "https://kenzoverse.web.id/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kenzoverse.web.id/icon-192.png"
+            },
+            "description": "KenzoVerse is a digital brand and creative technology space founded by Kenzo, showcasing bot development, automation, web projects, and technology experiments.",
+            "founder": {
+              "@id": "https://kenzoverse.web.id/#kenzo"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kenzoverse.web.id/#website",
+            "url": "https://kenzoverse.web.id/",
+            "name": "KenzoVerse",
+            "alternateName": ["Kenzo Verse", "kenzoverse.web.id"],
+            "description": "Official website of KenzoVerse, featuring Kenzo's developer portfolio, WhatsApp bots, Telegram bots, automation, and web projects.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://kenzoverse.web.id/#organization"
+            }
+          }
+        ]
       }
     </script>
 
